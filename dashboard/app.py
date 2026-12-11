@@ -79,8 +79,8 @@ def api_post(duong_dan, du_lieu):
 # ------------------------------------------
 with st.sidebar:
     st.header("Smart Soil Advisor")
-    server = st.text_input("Địa chỉ máy chủ", value="http://localhost:8000")
-    st.session_state["server_url"] = server.strip() or "http://localhost:8000"
+    server = st.text_input("Địa chỉ máy chủ", value="https://forgotten-nationally-puerto-fragrances.trycloudflare.com")
+    st.session_state["server_url"] = server.strip() or "https://forgotten-nationally-puerto-fragrances.trycloudflare.com"
 
     try:
         suc_khoe = api_get("/api/health", ttl=5)
