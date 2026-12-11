@@ -52,7 +52,7 @@ def _lam_dep_bieu_do(fig, height=380):
 # Gọi API
 # ------------------------------------------
 def _url(duong_dan):
-    return st.session_state.get("server_url", "https://forgotten-nationally-puerto-fragrances.trycloudflare.com").rstrip("/") + duong_dan
+    return st.session_state.get("server_url", "http://localhost:8000").rstrip("/") + duong_dan
 
 
 @st.cache_data(ttl=3, show_spinner=False)
@@ -80,7 +80,7 @@ def api_post(duong_dan, du_lieu):
 with st.sidebar:
     st.header("Smart Soil Advisor")
     server = st.text_input("Địa chỉ máy chủ", value="https://forgotten-nationally-puerto-fragrances.trycloudflare.com")
-    st.session_state["server_url"] = server.strip() or "https://forgotten-nationally-puerto-fragrances.trycloudflare.com"
+    st.session_state["server_url"] = server.strip() or "http://localhost:8000"
 
     try:
         suc_khoe = api_get("/api/health", ttl=5)
